@@ -1,0 +1,598 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem Cabai — Prototipe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16201A; --ink2:#4A5750; --ink3:#7C8880;
+  --paper:#F2F3EF; --card:#FFFFFF; --line:#DCDFD7; --line2:#EDEEE9;
+  --cabe:#A81F19; --cabe-soft:#FBEAE7;
+  --stem:#2C5A3B; --stem-soft:#E7F0E7;
+  --amber:#B87708; --amber-soft:#FBF0DC;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:'Public Sans',system-ui,sans-serif; font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.disp{font-family:'Archivo',sans-serif; font-variation-settings:'wdth' 112; letter-spacing:-.01em; margin:0}
+.num{font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums}
+.eyebrow{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 118;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:20;background:var(--ink);color:#EDF0EA;border-bottom:3px solid var(--cabe)}
+.bar-in{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-family:'Archivo',sans-serif;font-variation-settings:'wdth' 120;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.brand span{color:#E9A6A2;font-weight:400}
+.bar-sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;font-size:12.5px;font-weight:500;border:1px solid transparent;cursor:pointer;background:none;color:inherit;font-family:inherit}
+.pill.sync{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16)}
+.pill.sync.off{background:#4A2A0A;border-color:#8A5A18;color:#F3D9A8}
+.dot{width:7px;height:7px;border-radius:99px;background:#7FCF9C;flex:none}
+.pill.sync.off .dot{background:#E8B44A}
+.seg{display:flex;background:rgba(255,255,255,.09);border-radius:99px;padding:2px}
+.seg button{border:0;background:none;color:#B9C3BB;font:inherit;font-size:12.5px;padding:4px 12px;border-radius:99px;cursor:pointer}
+.seg button.on{background:#EDF0EA;color:var(--ink);font-weight:600}
+
+/* ---------- layout ---------- */
+main{max-width:1240px;margin:0 auto;padding:22px 20px 64px}
+section{margin-bottom:26px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sec-head h2{font-size:19px;font-weight:600}
+.sec-head .note{font-size:13px;color:var(--ink3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+/* ---------- pool strip (signature) ---------- */
+.pool{padding:20px 22px}
+.pool-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.pool-cost{text-align:right}
+.pool-cost .v{font-family:'IBM Plex Mono',monospace;font-size:23px;font-weight:500;color:var(--cabe)}
+.lane{margin-bottom:14px}
+.lane-lab{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-bottom:5px}
+.lane-lab .num{font-size:12px;color:var(--ink)}
+.track{display:flex;height:38px;border-radius:6px;overflow:hidden;background:var(--line2);border:1px solid var(--line)}
+.seg-i{display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:500;color:#fff;min-width:0;overflow:hidden;white-space:nowrap;padding:0 4px;transition:filter .15s}
+.seg-i:hover{filter:brightness(1.12)}
+.seg-i small{font-family:'IBM Plex Mono',monospace;opacity:.82;margin-left:5px}
+.seg-rest{background:repeating-linear-gradient(45deg,#E4E7DF,#E4E7DF 5px,#F1F3EE 5px,#F1F3EE 10px);color:var(--ink2)}
+.seg-susut{background:var(--cabe-soft);color:var(--cabe);border-left:1px dashed var(--cabe)}
+.pool-foot{display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);border-top:1px solid var(--line2);padding-top:12px;margin-top:4px}
+.pool-foot b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--ink)}
+
+/* ---------- kpi ---------- */
+.kpi{padding:15px 16px}
+.kpi .lab{font-size:12.5px;color:var(--ink2);margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.kpi .val{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.kpi .sub{font-size:12px;color:var(--ink3);margin-top:4px}
+.kpi.accent{border-left:3px solid var(--cabe)}
+.kpi.warn .val{color:var(--amber)}
+.tag{font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:4px;letter-spacing:.02em}
+.tag.g{background:var(--stem-soft);color:var(--stem)}
+.tag.r{background:var(--cabe-soft);color:var(--cabe)}
+.tag.a{background:var(--amber-soft);color:var(--amber)}
+
+/* ---------- charts ---------- */
+.chart-wrap{padding:16px 18px 10px}
+.chart-box{position:relative;height:250px}
+.chart-box.sm{height:190px}
+
+/* ---------- entry panel ---------- */
+.entry{overflow:hidden;display:flex;flex-direction:column}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;font:inherit;font-size:13.5px;padding:11px 4px;cursor:pointer;color:var(--ink2);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--cabe);background:#FCFCFA}
+.form{padding:16px 18px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f.full{grid-column:1/-1}
+label{font-size:12px;color:var(--ink2);font-weight:500}
+input,select{font:inherit;font-size:14px;padding:8px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus{outline:2px solid var(--stem);outline-offset:-1px;border-color:var(--stem)}
+input.calc{background:var(--stem-soft);border-color:#CBDDCB;font-family:'IBM Plex Mono',monospace}
+.btn{font:inherit;font-weight:600;font-size:14px;padding:10px 14px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#F2F3EF;cursor:pointer;width:100%}
+.btn:hover{background:#22302a}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.hint{font-size:11.5px;color:var(--ink3);margin-top:9px;text-align:center}
+.recent{border-top:1px solid var(--line);padding:12px 18px;background:#FBFBF9}
+.r-item{display:flex;gap:9px;align-items:baseline;font-size:12.5px;padding:5px 0;border-bottom:1px dotted var(--line)}
+.r-item:last-child{border:0}
+.r-item .k{font-size:10.5px;font-weight:600;padding:1px 5px;border-radius:3px;background:var(--line2);color:var(--ink2);flex:none}
+.r-item .t{flex:1;color:var(--ink2)}
+.r-item .q{font-family:'IBM Plex Mono',monospace;color:var(--ink)}
+.r-item.pending{opacity:.72}
+.r-item.pending .k{background:var(--amber-soft);color:var(--amber)}
+
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;font-family:'Archivo',sans-serif}
+td{padding:9px 12px;border-bottom:1px solid var(--line2);font-size:14px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#FBFBF9}
+td.n{font-family:'IBM Plex Mono',monospace;text-align:right;white-space:nowrap}
+.age{display:inline-block;font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px}
+.age.a0{background:var(--stem-soft);color:var(--stem)}
+.age.a1{background:var(--amber-soft);color:var(--amber)}
+.age.a2{background:var(--cabe-soft);color:var(--cabe)}
+.flagname{display:inline-flex;align-items:center;gap:6px}
+.flag{font-size:10px;font-weight:600;color:var(--amber);border:1px solid #E8D4A8;background:var(--amber-soft);padding:1px 5px;border-radius:3px;cursor:help}
+.scroll{overflow-x:auto}
+.tfoot{display:flex;justify-content:space-between;padding:11px 12px;border-top:1px solid var(--line);background:#FBFBF9;font-size:13px}
+.tfoot .num{font-weight:600}
+
+/* ---------- misc ---------- */
+.owner-only{display:block}
+body.staff .owner-only{display:none !important}
+.staffmsg{display:none;padding:16px 18px;font-size:13.5px;color:var(--ink2);background:#FBFBF9;border:1px dashed var(--line);border-radius:var(--r)}
+body.staff .staffmsg{display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:2px}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:5px}
+.banner{background:var(--ink);color:#DDE3DC;border-radius:var(--r);padding:13px 18px;font-size:13px;display:flex;gap:12px;align-items:flex-start;margin-bottom:22px}
+.banner b{color:#fff}
+@media(max-width:900px){
+  .grid2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .kpis{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .bar-in{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="brand">Cabai <span>/ pembukuan</span></div>
+    <div class="bar-sp"></div>
+    <button class="pill sync" id="syncPill" onclick="toggleNet()">
+      <span class="dot"></span><span id="syncTxt">Tersinkron</span>
+    </button>
+    <div class="seg">
+      <button class="on" id="rOwner" onclick="setRole('owner')">Pemilik</button>
+      <button id="rStaff" onclick="setRole('staff')">Staf</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="banner">
+    <div>
+      <b>Prototipe.</b> Piutang, penjualan bulanan dan nama penerima diambil dari PENERIMA.xlsx.
+      Angka margin dan isi pool hari ini masih contoh — belum bisa dihitung sampai kita putuskan
+      sheet pembelian mana yang jadi acuan. Ketuk tombol <b>Tersinkron</b> untuk melihat mode offline.
+    </div>
+  </div>
+
+  <!-- POOL -->
+  <section>
+    <div class="sec-head">
+      <h2>Pool hari ini</h2>
+      <div class="note">24 Juli 2026 · pool #P-260724</div>
+    </div>
+    <div class="card pool">
+      <div class="pool-top">
+        <div>
+          <div class="eyebrow">Harga pokok rata-rata</div>
+          <div class="note" style="font-size:13px;color:var(--ink2);max-width:340px">
+            Dihitung ulang tiap kali ada pembelian masuk. Semua pengiriman hari ini menarik biaya dari angka ini.
+          </div>
+        </div>
+        <div class="pool-cost">
+          <div class="v num" id="poolCost">Rp 40.632</div>
+          <div class="eyebrow">per kg</div>
+        </div>
+      </div>
+
+      <div class="lane">
+        <div class="lane-lab"><span>Masuk dari pengepul</span><span class="num" id="poolIn">665 kg</span></div>
+        <div class="track" id="trackIn"></div>
+      </div>
+
+      <div class="lane">
+        <div class="lane-lab"><span>Keluar ke penerima</span><span class="num" id="poolOut">520 kg terkirim</span></div>
+        <div class="track" id="trackOut"></div>
+      </div>
+
+      <div class="pool-foot">
+        <div>Sisa di gudang <b>130 kg</b></div>
+        <div>Susut setelah beli <b>15 kg</b> <span class="tag a">2,3%</span></div>
+        <div>Koli dikirim <b>18</b></div>
+        <div class="owner-only">Margin pool ini <b id="poolMargin">Rp 1.691.360</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI -->
+  <section class="kpis">
+    <div class="card kpi accent">
+      <div class="lab">Piutang penerima <span class="tag r" id="kpiOver">69% &gt;90 hari</span></div>
+      <div class="val" id="kpiPiutang">Rp 411.268.500</div>
+      <div class="sub">23 penerima aktif</div>
+    </div>
+    <div class="card kpi">
+      <div class="lab">Utang pengepul</div>
+      <div class="val">Rp 142.535.500</div>
+      <div class="sub">5 pengepul</div>
+    </div>
+    <div class="card kpi owner-only">
+      <div class="lab">Margin bulan ini</div>
+      <div class="val">Rp 15.155.500</div>
+      <div class="sub">contoh · 14 hari tercatat</div>
+    </div>
+    <div class="card kpi warn">
+      <div class="lab">Volume Juli</div>
+      <div class="val">6.608 kg</div>
+      <div class="sub">berjalan · Juni 11.148 kg</div>
+    </div>
+  </section>
+
+  <!-- CHART + ENTRY -->
+  <section class="grid2">
+    <div class="card chart-wrap">
+      <div class="sec-head" style="margin-bottom:6px">
+        <h2 style="font-size:16px">Penjualan per bulan</h2>
+        <div class="note">nilai &amp; volume · 15 bulan terakhir</div>
+      </div>
+      <div class="chart-box"><canvas id="chSales"></canvas></div>
+      <div class="legend" style="padding:4px 0 12px">
+        <span><i style="background:#A81F19"></i>Nilai (Rp juta)</span>
+        <span><i style="background:#2C5A3B"></i>Volume (kg)</span>
+      </div>
+    </div>
+
+    <div class="card entry">
+      <div class="tabs">
+        <button class="on" data-t="beli" onclick="setTab('beli')">Beli</button>
+        <button data-t="packing" onclick="setTab('packing')">Packing</button>
+        <button data-t="kirim" onclick="setTab('kirim')">Kirim</button>
+        <button data-t="bayar" onclick="setTab('bayar')">Bayar</button>
+      </div>
+      <div class="form" id="formArea"></div>
+      <div class="recent">
+        <div class="eyebrow" style="margin-bottom:6px">Entri terakhir</div>
+        <div id="recentList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIUTANG -->
+  <section>
+    <div class="sec-head">
+      <h2>Piutang per penerima</h2>
+      <div class="note">urut dari yang terbesar · umur dihitung dari entri terakhir</div>
+    </div>
+    <div class="card">
+      <div class="scroll">
+        <table>
+          <thead><tr>
+            <th>Penerima</th><th>Entri terakhir</th><th>Umur</th>
+            <th style="text-align:right">Sisa tagihan</th><th style="text-align:right">% dari total</th>
+          </tr></thead>
+          <tbody id="arBody"></tbody>
+        </table>
+      </div>
+      <div class="tfoot"><span>23 penerima aktif</span><span class="num" id="arTotal"></span></div>
+    </div>
+  </section>
+
+  <!-- AGEING + MARGIN -->
+  <section class="grid2">
+    <div class="card chart-wrap">
+      <div class="sec-head" style="margin-bottom:6px">
+        <h2 style="font-size:16px">Umur piutang</h2>
+        <div class="note">yang perlu ditagih duluan</div>
+      </div>
+      <div class="chart-box sm"><canvas id="chAge"></canvas></div>
+    </div>
+
+    <div class="owner-only">
+      <div class="card chart-wrap">
+        <div class="sec-head" style="margin-bottom:6px">
+          <h2 style="font-size:16px">Margin harian</h2>
+          <div class="note">contoh · dari sheet keuntungan</div>
+        </div>
+        <div class="chart-box sm"><canvas id="chMargin"></canvas></div>
+      </div>
+    </div>
+    <div class="staffmsg">
+      Margin dan harga beli hanya terlihat oleh pemilik. Kamu tetap bisa mencatat pembelian,
+      packing, pengiriman dan pembayaran seperti biasa.
+    </div>
+  </section>
+
+  <!-- MARGIN TABLE -->
+  <section class="owner-only">
+    <div class="sec-head">
+      <h2>Margin per pengiriman hari ini</h2>
+      <div class="note">contoh · harga pokok Rp 40.632/kg dari pool #P-260724</div>
+    </div>
+    <div class="card scroll">
+      <table>
+        <thead><tr>
+          <th>Penerima</th><th>Koli</th><th style="text-align:right">Kg</th>
+          <th style="text-align:right">Nota</th><th style="text-align:right">Nilai jual</th>
+          <th style="text-align:right">Pokok</th><th style="text-align:right">Ongkos</th>
+          <th style="text-align:right">Margin</th><th style="text-align:right">%</th>
+        </tr></thead>
+        <tbody id="mgBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const TODAY = new Date(2026,6,24);
+const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const kg = n => Math.round(n).toLocaleString('id-ID') + ' kg';
+
+/* ---- real data from PENERIMA.xlsx ---- */
+const AR = [
+  ['TJK RZK','2026-07-07',89920000],['TINJAK','2026-01-15',67259000],
+  ['PUJA','2025-12-19',59706000],['ANDRE','2026-03-09',23021000],
+  ['GUNTUR','2025-07-25',22720000],['erix','2026-02-02',19860000],
+  ['LATIF','2026-06-23',17825000],['ido','2025-07-01',17700000],
+  ['maska pen','2026-07-23',15005000],['PANJI','2025-02-05',9740000],
+  ['erix ptj','2026-03-26',8550000],['PENN','2025-04-18',8550000],
+  ['HENDRA','2025-02-28',7885000],['lambok','2025-09-11',6440000],
+  ['SAEF','2026-02-11',6210000],['BERTO','2025-06-03',5990000],
+  ['ilhamm','2025-05-20',4450000],['lubiss','2026-02-25',4320000],
+  ['RAMLII','2026-05-29',4125000],['YOLA LAMBOK','2025-02-18',3510000],
+  ['sahid','2025-05-06',3400000],['lino xanders','2025-05-06',3270000],
+  ['Sheet3','2025-04-27',1812500]
+];
+const DIRTY = {'Sheet3':'nama dari tab kosong','erix ptj':'mungkin sama dengan erix','lubiss':'mungkin sama dengan lubis','RAMLII':'mungkin sama dengan RAMLI'};
+const MONTHS = [
+  ['Mei 25',270706000,6833],['Jun 25',289317000,6722],['Jul 25',551879000,12354],
+  ['Agu 25',423530000,10906],['Sep 25',342890000,8004],['Okt 25',358922000,9007],
+  ['Nov 25',287798000,6534],['Des 25',684840000,10499],['Jan 26',633262000,12327],
+  ['Feb 26',456891000,9232],['Mar 26',515862000,10669],['Apr 26',443268500,9774],
+  ['Mei 26',565272000,11177],['Jun 26',502459000,11148],['Jul 26',336672000,6608]
+];
+const MARGIN_D = [['3/8',747000],['4/8',1466000],['5/8',1149000],['6/8',713000],['7/8',2806000],
+  ['8/8',1445000],['10/8',1220000],['11/8',913500],['12/8',1057000],['13/8',2023000],
+  ['14/8',823000],['15/8',171000],['16/8',367000],['17/8',255000]];
+
+const PENGEPUL = ['Nisa','Parida','A Lia','Mely','Vinka','Sol','A Lin','Linda','Burhan','Ramli'];
+const PENERIMA = AR.map(r=>r[0]).sort((a,b)=>a.localeCompare(b));
+const JENIS = ['cr','cm','nn','s','tg','st/tb'];
+
+const POOL_IN = [
+  ['Nisa',310,40500,'#2C5A3B'],['Mely',140,39500,'#4A7C55'],
+  ['Parida',120,42000,'#6D9C72'],['A Lia',95,41000,'#94BB93']
+];
+const POOL_OUT = [
+  ['TJK RZK',6,30,180,50000,'#A81F19'],['TINJAK',5,30,150,52000,'#C4453B'],
+  ['PUJA',4,25,100,48000,'#D8695E'],['LATIF',3,30,90,54000,'#E79188']
+];
+const FREIGHT=5000, PACKING=2000;
+
+const poolKgIn = POOL_IN.reduce((s,r)=>s+r[1],0);
+const poolCost = POOL_IN.reduce((s,r)=>s+r[1]*r[2],0)/poolKgIn;
+const poolKgOut = POOL_OUT.reduce((s,r)=>s+r[3],0);
+const SUSUT = 15;
+
+/* ---- state ---- */
+let online = true, role = 'owner', tab = 'beli';
+let recent = [
+  {k:'KIRIM',t:'LATIF · 3 koli cr',q:'90 kg',p:false},
+  {k:'BELI',t:'Nisa · cr 310 kg',q:'Rp 12.555.000',p:false},
+  {k:'BAYAR',t:'maska pen masuk',q:'Rp 20.000.000',p:false}
+];
+
+function setRole(r){
+  role=r; document.body.classList.toggle('staff',r==='staff');
+  rOwner.classList.toggle('on',r==='owner'); rStaff.classList.toggle('on',r==='staff');
+  renderForm();
+}
+function toggleNet(){
+  online=!online;
+  syncPill.classList.toggle('off',!online);
+  if(online){
+    const q=recent.filter(r=>r.p).length;
+    recent.forEach(r=>r.p=false);
+    syncTxt.textContent = q? 'Mengirim '+q+' entri…' : 'Tersinkron';
+    renderRecent();
+    if(q) setTimeout(()=>{syncTxt.textContent='Tersinkron'},1400);
+  } else {
+    syncTxt.textContent='Offline — tersimpan di HP';
+  }
+}
+
+/* ---- pool bars ---- */
+function bars(){
+  trackIn.innerHTML = POOL_IN.map(([n,k,,c])=>
+    `<div class="seg-i" style="background:${c};flex:${k}" title="${n} — ${k} kg">${k>90?n:''}<small>${k}</small></div>`).join('');
+  const rest = poolKgIn - poolKgOut - SUSUT;
+  trackOut.innerHTML = POOL_OUT.map(([n,,,k,,c])=>
+    `<div class="seg-i" style="background:${c};flex:${k}" title="${n} — ${k} kg">${k>90?n:''}<small>${k}</small></div>`).join('')
+    + `<div class="seg-i seg-rest" style="flex:${rest}" title="Sisa di gudang">sisa<small>${rest}</small></div>`
+    + `<div class="seg-i seg-susut" style="flex:${SUSUT}" title="Susut ${SUSUT} kg"><small>${SUSUT}</small></div>`;
+  poolIn.textContent = kg(poolKgIn);
+  poolOut.textContent = kg(poolKgOut)+' terkirim';
+  poolCost.textContent = rp(poolCost);
+}
+
+/* ---- receivables ---- */
+function ageOf(d){ return Math.round((TODAY-new Date(d))/864e5); }
+function ageCls(a){ return a<=30?'a0':a<=90?'a1':'a2'; }
+function renderAR(){
+  const total = AR.reduce((s,r)=>s+r[2],0);
+  arBody.innerHTML = AR.map(([n,d,v])=>{
+    const a=ageOf(d), warn=DIRTY[n];
+    return `<tr>
+      <td><span class="flagname">${n}${warn?`<span class="flag" title="${warn}">cek nama</span>`:''}</span></td>
+      <td class="num" style="font-size:13px;color:var(--ink2)">${new Date(d).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'2-digit'})}</td>
+      <td><span class="age ${ageCls(a)}">${a} hari</span></td>
+      <td class="n">${rp(v)}</td>
+      <td class="n" style="color:var(--ink3)">${(v/total*100).toFixed(1)}%</td>
+    </tr>`}).join('');
+  arTotal.textContent = rp(total);
+  kpiPiutang.textContent = rp(total);
+  const over = AR.filter(r=>ageOf(r[1])>90).reduce((s,r)=>s+r[2],0);
+  kpiOver.textContent = Math.round(over/total*100)+'% >90 hari';
+}
+
+/* ---- margin table ---- */
+function renderMargin(){
+  let tot=0;
+  mgBody.innerHTML = POOL_OUT.map(([n,koli,brt,k,nota])=>{
+    const jual=k*nota, pokok=k*poolCost, ongkos=k*(FREIGHT+PACKING), m=jual-pokok-ongkos;
+    tot+=m;
+    return `<tr>
+      <td>${n}</td><td class="num">${koli} × ${brt}</td><td class="n">${k}</td>
+      <td class="n">${rp(nota)}</td><td class="n">${rp(jual)}</td>
+      <td class="n" style="color:var(--ink2)">${rp(pokok)}</td>
+      <td class="n" style="color:var(--ink2)">${rp(ongkos)}</td>
+      <td class="n" style="color:${m>0?'var(--stem)':'var(--cabe)'};font-weight:500">${rp(m)}</td>
+      <td class="n" style="color:var(--ink3)">${(m/jual*100).toFixed(1)}%</td>
+    </tr>`}).join('');
+  poolMargin.textContent = rp(tot);
+}
+
+/* ---- forms ---- */
+const opts = a => a.map(x=>`<option>${x}</option>`).join('');
+const FORMS = {
+  beli:()=>`
+    <div class="f-row">
+      <div class="f"><label>Tanggal</label><input type="date" value="2026-07-24"></div>
+      <div class="f"><label>Pengepul</label><select id="q1">${opts(PENGEPUL)}</select></div>
+    </div>
+    <div class="f-row">
+      <div class="f"><label>Jenis</label><select>${opts(JENIS)}</select></div>
+      <div class="f"><label>Berat kotor (kg)</label><input type="number" id="q2" value="310" oninput="calcBeli()"></div>
+    </div>
+    <div class="f-row">
+      <div class="f"><label>Susut (kg)</label><input type="number" id="q3" value="0" oninput="calcBeli()"></div>
+      <div class="f"><label>Berat bersih</label><input class="calc" id="q4" value="310" readonly></div>
+    </div>
+    <div class="f-row">
+      <div class="f ${role==='staff'?'':''}"><label>Harga / kg</label><input type="number" id="q5" value="40500" oninput="calcBeli()"></div>
+      <div class="f"><label>Total</label><input class="calc" id="q6" value="Rp 12.555.000" readonly></div>
+    </div>
+    <button class="btn" onclick="submitEntry('BELI')">Simpan pembelian</button>
+    <div class="hint">Utang ke pengepul bertambah otomatis</div>`,
+  packing:()=>`
+    <div class="f-row">
+      <div class="f full"><label>Pool</label><input value="#P-260724 · 24 Jul 2026" readonly class="calc"></div>
+    </div>
+    <div class="f-row">
+      <div class="f"><label>Koli dibuat</label><input type="number" value="18"></div>
+      <div class="f"><label>Berat / koli (kg)</label><input type="number" value="30"></div>
+    </div>
+    <div class="f-row">
+      <div class="f"><label>Ongkos kerja / kg</label><input type="number" value="2000"></div>
+      <div class="f"><label>Total ongkos</label><input class="calc" value="Rp 1.040.000" readonly></div>
+    </div>
+    <div class="f-row">
+      <div class="f full"><label>Harga pokok pool (otomatis)</label><input class="calc" value="Rp 40.632 / kg" readonly></div>
+    </div>
+    <button class="btn" onclick="submitEntry('PACKING')">Tutup pool</button>
+    <div class="hint">Semua pengiriman hari ini menarik biaya dari pool ini</div>`,
+  kirim:()=>`
+    <div class="f-row">
+      <div class="f"><label>Tanggal</label><input type="date" value="2026-07-24"></div>
+      <div class="f"><label>Penerima</label><select id="q1">${opts(PENERIMA)}</select></div>
+    </div>
+    <div class="f-row">
+      <div class="f"><label>Jenis</label><select>${opts(JENIS)}</select></div>
+      <div class="f"><label>Merek</label><input value="TJK IR"></div>
+    </div>
+    <div class="f-row">
+      <div class="f"><label>Koli</label><input type="number" id="q2" value="6" oninput="calcKirim()"></div>
+      <div class="f"><label>Berat / koli</label><input type="number" id="q3" value="30" oninput="calcKirim()"></div>
+    </div>
+    <div class="f-row">
+      <div class="f"><label>Total kg</label><input class="calc" id="q4" value="180" readonly></div>
+      <div class="f"><label>Nota / kg</label><input type="number" id="q5" value="50000" oninput="calcKirim()"></div>
+    </div>
+    <div class="f-row">
+      <div class="f"><label>Kargo</label><select><option>H. Candra</option><option>Sukri</option></select></div>
+      <div class="f"><label>Moda</label><select><option>Darat</option><option>Pesawat</option></select></div>
+    </div>
+    <div class="f-row">
+      <div class="f full"><label>Nilai tagihan</label><input class="calc" id="q6" value="Rp 9.000.000" readonly></div>
+    </div>
+    <button class="btn" onclick="submitEntry('KIRIM')">Simpan pengiriman</button>
+    <div class="hint">Piutang penerima bertambah otomatis</div>`,
+  bayar:()=>`
+    <div class="f-row">
+      <div class="f"><label>Tanggal</label><input type="date" value="2026-07-24"></div>
+      <div class="f"><label>Arah</label><select id="q7" onchange="renderForm()"><option>Masuk dari penerima</option><option>Keluar ke pengepul</option><option>Keluar ke kargo</option></select></div>
+    </div>
+    <div class="f-row">
+      <div class="f full"><label>Pihak</label><select id="q1">${opts(PENERIMA)}</select></div>
+    </div>
+    <div class="f-row">
+      <div class="f"><label>Jumlah</label><input type="number" id="q2" value="20000000"></div>
+      <div class="f"><label>Cara</label><select><option>Transfer</option><option>Tunai</option></select></div>
+    </div>
+    <div class="f-row">
+      <div class="f full"><label>Sisa setelah bayar</label><input class="calc" value="Rp 69.920.000" readonly></div>
+    </div>
+    <button class="btn" onclick="submitEntry('BAYAR')">Simpan pembayaran</button>
+    <div class="hint">Saldo dihitung ulang, tidak perlu diketik</div>`
+};
+function setTab(t){ tab=t; document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); renderForm(); }
+function renderForm(){ formArea.innerHTML = FORMS[tab](); }
+function calcBeli(){
+  const g=+q2.value||0,s=+q3.value||0,h=+q5.value||0;
+  q4.value=g-s; q6.value=rp((g-s)*h);
+}
+function calcKirim(){
+  const k=+q2.value||0,b=+q3.value||0,n=+q5.value||0;
+  q4.value=k*b; q6.value=rp(k*b*n);
+}
+function submitEntry(kind){
+  const who = document.getElementById('q1');
+  const labels={BELI:'pembelian',PACKING:'pool ditutup',KIRIM:'pengiriman',BAYAR:'pembayaran'};
+  let t = who? who.value : labels[kind];
+  let q = kind==='BELI'? (q6?q6.value:'') : kind==='KIRIM'? (q4.value+' kg') : kind==='BAYAR'? rp(+q2.value||0) : '18 koli';
+  recent.unshift({k:kind,t:t+' · '+labels[kind],q:q,p:!online});
+  recent = recent.slice(0,6);
+  renderRecent();
+  if(!online) syncTxt.textContent = 'Offline — '+recent.filter(r=>r.p).length+' entri menunggu';
+}
+function renderRecent(){
+  recentList.innerHTML = recent.map(r=>
+    `<div class="r-item ${r.p?'pending':''}"><span class="k">${r.k}</span><span class="t">${r.t}${r.p?' · menunggu sinkron':''}</span><span class="q">${r.q}</span></div>`).join('');
+}
+
+/* ---- charts ---- */
+const gridC='#E4E7DF', tickC='#7C8880';
+const baseOpts = {
+  responsive:true, maintainAspectRatio:false,
+  plugins:{legend:{display:false}},
+  scales:{x:{grid:{display:false},ticks:{color:tickC,font:{family:'IBM Plex Mono',size:10}}}}
+};
+function charts(){
+  new Chart(chSales,{data:{labels:MONTHS.map(m=>m[0]),datasets:[
+    {type:'bar',data:MONTHS.map(m=>m[1]/1e6),backgroundColor:'#A81F19',borderRadius:3,yAxisID:'y',order:2},
+    {type:'line',data:MONTHS.map(m=>m[2]),borderColor:'#2C5A3B',backgroundColor:'#2C5A3B',borderWidth:2,pointRadius:2.5,tension:.3,yAxisID:'y1',order:1}
+  ]},options:{...baseOpts,scales:{...baseOpts.scales,
+    y:{position:'left',grid:{color:gridC},ticks:{color:tickC,font:{family:'IBM Plex Mono',size:10},callback:v=>v+'jt'}},
+    y1:{position:'right',grid:{display:false},ticks:{color:tickC,font:{family:'IBM Plex Mono',size:10},callback:v=>(v/1000)+'rb'}}}}});
+
+  const bands=[0,0,0,0];
+  AR.forEach(([,d,v])=>{const a=ageOf(d); bands[a<=30?0:a<=60?1:a<=90?2:3]+=v;});
+  new Chart(chAge,{type:'bar',data:{labels:['0–30 hari','31–60','61–90','>90 hari'],
+    datasets:[{data:bands.map(b=>b/1e6),backgroundColor:['#2C5A3B','#B87708','#D8695E','#A81F19'],borderRadius:3}]},
+    options:{...baseOpts,indexAxis:'y',scales:{
+      x:{grid:{color:gridC},ticks:{color:tickC,font:{family:'IBM Plex Mono',size:10},callback:v=>v+'jt'}},
+      y:{grid:{display:false},ticks:{color:tickC,font:{size:11}}}}}});
+
+  new Chart(chMargin,{type:'bar',data:{labels:MARGIN_D.map(m=>m[0]),
+    datasets:[{data:MARGIN_D.map(m=>m[1]/1e6),backgroundColor:'#2C5A3B',borderRadius:3}]},
+    options:{...baseOpts,scales:{...baseOpts.scales,
+      y:{grid:{color:gridC},ticks:{color:tickC,font:{family:'IBM Plex Mono',size:10},callback:v=>v+'jt'}}}}});
+}
+
+bars(); renderAR(); renderMargin(); renderForm(); renderRecent(); charts();
+</script>
